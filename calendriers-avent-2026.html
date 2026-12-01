@@ -6,87 +6,130 @@
 <title>Calendriers de l'Avent 2026 — Ouvrir tout chaque jour</title>
 <style>
   :root {
-    --bg: #0f1b2d;
-    --card: #182a42;
-    --card-done: #1d3a2f;
-    --accent: #e63946;
-    --gold: #f4c95d;
-    --text: #eef3f8;
-    --muted: #9db2c8;
+    --bg1: #120a24;
+    --bg2: #2b0a3d;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --card-done: rgba(46, 204, 113, 0.14);
+    --accent: #ff3b5c;
+    --accent2: #ffb347;
+    --gold: #ffd76a;
+    --text: #f5f0ff;
+    --muted: #b9a8d9;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: "Segoe UI", system-ui, sans-serif;
-    background: linear-gradient(160deg, var(--bg), #1a0f2d 60%, #0f1b2d);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255, 59, 92, 0.25), transparent 60%),
+      radial-gradient(900px 500px at 10% 0%, rgba(255, 179, 71, 0.18), transparent 55%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 55%, #0d1b2e);
     color: var(--text);
     min-height: 100vh;
-    padding: 24px 16px 60px;
+    padding: 28px 16px 60px;
+    overflow-x: hidden;
   }
-  header { text-align: center; margin-bottom: 20px; }
-  header h1 { font-size: 1.8rem; }
-  header h1 .star { color: var(--gold); }
-  #date-line { color: var(--muted); margin-top: 6px; }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  header { text-align: center; margin-bottom: 22px; position: relative; z-index: 1; }
+  header h1 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, var(--gold), #fff, var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px rgba(255, 215, 106, 0.25);
+  }
+  #date-line { color: var(--muted); margin-top: 8px; }
   #case-today {
     display: inline-block;
-    margin-top: 12px;
-    background: var(--accent);
+    margin-top: 14px;
+    background: linear-gradient(90deg, var(--accent), #ff7a3d);
     color: #fff;
     font-weight: 700;
-    padding: 8px 22px;
+    padding: 10px 26px;
     border-radius: 999px;
     font-size: 1.05rem;
+    box-shadow: 0 8px 30px rgba(255, 59, 92, 0.45);
   }
   .actions {
     display: flex;
     gap: 12px;
     justify-content: center;
     flex-wrap: wrap;
-    margin: 18px 0 26px;
+    margin: 20px 0 28px;
+    position: relative;
+    z-index: 1;
   }
   button {
     cursor: pointer;
     border: none;
-    border-radius: 10px;
-    padding: 12px 22px;
+    border-radius: 14px;
+    padding: 13px 24px;
     font-size: 1rem;
     font-weight: 700;
-    transition: transform .1s ease, filter .15s ease;
+    transition: transform .12s ease, box-shadow .2s ease, filter .15s ease;
   }
-  button:hover { transform: translateY(-2px); filter: brightness(1.1); }
-  #btn-all { background: var(--accent); color: #fff; }
-  #btn-today { background: var(--gold); color: #3a2b00; }
-  #btn-reset { background: transparent; color: var(--muted); border: 1px solid var(--muted); font-weight: 500; }
+  button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  #btn-all {
+    background: linear-gradient(90deg, var(--accent), #ff7a3d);
+    color: #fff;
+    box-shadow: 0 8px 26px rgba(255, 59, 92, 0.4);
+  }
+  #btn-today {
+    background: linear-gradient(90deg, var(--gold), var(--accent2));
+    color: #4a2c00;
+    box-shadow: 0 8px 26px rgba(255, 179, 71, 0.35);
+  }
+  #btn-reset {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--card-border);
+    font-weight: 500;
+  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 14px;
+    gap: 16px;
     max-width: 1100px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
   .card {
     background: var(--card);
-    border-radius: 14px;
-    padding: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 18px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    border: 1px solid transparent;
+    gap: 10px;
+    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
   }
-  .card.done { background: var(--card-done); border-color: #2f6b4f; }
-  .card h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
-  .card h2 .dot { font-size: .8rem; }
-  .card p { color: var(--muted); font-size: .88rem; flex: 1; }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 215, 106, 0.5);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  }
+  .card.done { background: var(--card-done); border-color: rgba(46, 204, 113, 0.5); }
+  .card h2 { font-size: 1.12rem; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .card h2 .dot { font-size: .85rem; }
+  .card p { color: var(--muted); font-size: .88rem; flex: 1; line-height: 1.45; }
   .card .row { display: flex; gap: 8px; }
   .card a.open {
     flex: 1;
     text-align: center;
-    background: var(--accent);
+    background: linear-gradient(90deg, var(--accent), #ff7a3d);
     color: #fff;
     text-decoration: none;
-    padding: 9px 0;
-    border-radius: 8px;
+    padding: 10px 0;
+    border-radius: 10px;
     font-weight: 700;
     font-size: .92rem;
+    box-shadow: 0 4px 16px rgba(255, 59, 92, 0.35);
   }
   .card label.check {
     display: flex;
@@ -98,30 +141,37 @@
     user-select: none;
     white-space: nowrap;
   }
-  .card.done label.check { color: #7fd6a4; }
+  .card.done label.check { color: #6fe3a5; }
   footer {
     text-align: center;
     color: var(--muted);
     font-size: .8rem;
-    margin-top: 30px;
+    margin-top: 34px;
+    position: relative;
+    z-index: 1;
   }
   #popup-note {
     display: none;
     max-width: 700px;
     margin: 0 auto 16px;
-    background: #3a2b00;
+    background: rgba(255, 179, 71, 0.15);
+    border: 1px solid rgba(255, 179, 71, 0.5);
     color: var(--gold);
-    border-radius: 10px;
-    padding: 10px 16px;
+    border-radius: 12px;
+    padding: 12px 18px;
     font-size: .9rem;
     text-align: center;
+    position: relative;
+    z-index: 1;
   }
 </style>
 </head>
 <body>
 
+<canvas id="snow"></canvas>
+
 <header>
-  <h1><span class="star">🎄</span> Calendriers de l'Avent 2026 <span class="star">🎁</span></h1>
+  <h1>🎄 Calendriers de l'Avent 2026 🎁</h1>
   <p id="date-line"></p>
   <div id="case-today"></div>
 </header>
@@ -138,7 +188,7 @@
 
 <div class="grid" id="grid"></div>
 
-<footer>Ouvre cette page chaque matin du 1er au 24 décembre 2026. Tes coches sont enregistrées localement (localStorage) et remise à zéro chaque jour.</footer>
+<footer>Ouvre cette page chaque matin du 1er au 24 décembre 2026. Tes coches sont enregistrées localement (localStorage) et remises à zéro chaque jour.</footer>
 
 <script>
 const CALENDARS = [
@@ -147,7 +197,6 @@ const CALENDARS = [
   { name: "Idées Box", emoji: "🎁", url: "https://www.ideesbox.com/concours-calendrier-de-lavent", desc: "1er–24 déc. 2026, un lot par jour (tirage au sort), +1 500 € de cadeaux. Simple formulaire." },
   { name: "V33", emoji: "🎨", url: "https://noel.v33.fr/calendrier-de-lavent-2026-calendrier/", desc: "1er–24 déc. 2026, une case par jour. Adultes, France métropolitaine et Corse." },
   { name: "maPlatine.com", emoji: "🎧", url: "https://www.maplatine.com/fr/", desc: "1er–24 déc. 2026, un lot par jour, +8 000 € au total (hi-fi, déco, bons d'achat…)." },
-  { name: "Parcs & Loisirs", emoji: "🎢", url: "https://www.parcsetloisirs.fr/actualite/calendrier-avent-parcs-loisirs-2026", desc: "1er–24 déc. 2026 sur Instagram/Facebook/Threads : like la publi du parc du jour pour gagner des entrées 2027." },
   { name: "Lancôme", emoji: "💄", url: "https://www.lancome.fr/ecalendrier.html", desc: "E-calendrier beauté 1er–24 déc. 2026 : codes promo + lots dont 2 billets Disneyland Paris. Page officielle lancome.fr/ecalendrier.html." },
   { name: "Fleurance Nature", emoji: "🌿", url: "https://www.fleurancenature.fr/grand-jeu-concours.html", desc: "E-calendrier 1er–24 déc. 2026 : 24 lots beauté bio (maquillage, soins, parfums). Lien direct vers la page du jeu." },
   { name: "Orange Le Lab", emoji: "🍊", url: "https://lelab.orange.fr/projects/738?utm_source=agence-reflexemedia", desc: "Projet Orange Le Lab — calendrier / expérience de l'Avent 2026." },
@@ -220,6 +269,40 @@ document.getElementById("btn-reset").addEventListener("click", () => {
 });
 
 render();
+
+// Neige animée
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+let flakes = [];
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+for (let i = 0; i < 80; i++) {
+  flakes.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 2.5 + 1,
+    s: Math.random() * 1.2 + 0.4,
+    o: Math.random() * 0.5 + 0.3
+  });
+}
+(function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ffffff";
+  flakes.forEach(f => {
+    ctx.globalAlpha = f.o;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+    f.y += f.s;
+    f.x += Math.sin(f.y / 40) * 0.4;
+    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+  });
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
