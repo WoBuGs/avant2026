@@ -3,210 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calendriers de l'Avent 2026 — Ouvrir tout chaque jour</title>
+<title>AVENT 2026 — Calendriers en ligne</title>
 <style>
   :root {
-    --bg1: #120a24;
-    --bg2: #2b0a3d;
-    --card: rgba(255, 255, 255, 0.06);
-    --card-border: rgba(255, 255, 255, 0.12);
-    --card-done: rgba(46, 204, 113, 0.14);
-    --accent: #ff3b5c;
-    --accent2: #ffb347;
-    --gold: #ffd76a;
-    --text: #f5f0ff;
-    --muted: #b9a8d9;
+    --paper: #f4efe6;
+    --ink: #111111;
+    --red: #e10600;
+    --blue: #0033a0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(255, 59, 92, 0.25), transparent 60%),
-      radial-gradient(900px 500px at 10% 0%, rgba(255, 179, 71, 0.18), transparent 55%),
-      linear-gradient(160deg, var(--bg1), var(--bg2) 55%, #0d1b2e);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 28px 16px 60px;
-    overflow-x: hidden;
+    font-family: "Courier New", ui-monospace, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0 0 80px;
   }
-  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  header { text-align: center; margin-bottom: 22px; position: relative; z-index: 1; }
+  .ticker {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    white-space: nowrap;
+    border-bottom: 4px solid var(--red);
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+  }
+  .ticker span { display: inline-block; padding: 8px 0; animation: tick 22s linear infinite; }
+  @keyframes tick { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+  header {
+    border-bottom: 4px solid var(--ink);
+    padding: 28px 20px 20px;
+  }
+  header .kicker {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: bold;
+  }
   header h1 {
-    font-size: clamp(1.6rem, 4vw, 2.4rem);
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    background: linear-gradient(90deg, var(--gold), #fff, var(--accent2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    text-shadow: 0 0 40px rgba(255, 215, 106, 0.25);
+    font-family: Arial Black, "Arial", sans-serif;
+    font-size: clamp(3rem, 12vw, 8rem);
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin-top: 8px;
   }
-  #date-line { color: var(--muted); margin-top: 8px; }
+  header h1 em { font-style: normal; color: var(--red); }
+  #date-line { margin-top: 12px; font-size: 0.95rem; }
   #case-today {
     display: inline-block;
     margin-top: 14px;
-    background: linear-gradient(90deg, var(--accent), #ff7a3d);
-    color: #fff;
-    font-weight: 700;
-    padding: 10px 26px;
-    border-radius: 999px;
-    font-size: 1.05rem;
-    box-shadow: 0 8px 30px rgba(255, 59, 92, 0.45);
+    background: var(--red);
+    color: var(--paper);
+    font-weight: bold;
+    padding: 10px 18px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
+
   .actions {
     display: flex;
-    gap: 12px;
-    justify-content: center;
     flex-wrap: wrap;
-    margin: 20px 0 28px;
-    position: relative;
-    z-index: 1;
+    border-bottom: 4px solid var(--ink);
   }
-  button {
+  .actions button {
     cursor: pointer;
-    border: none;
-    border-radius: 14px;
-    padding: 13px 24px;
+    font-family: inherit;
+    font-weight: bold;
     font-size: 1rem;
-    font-weight: 700;
-    transition: transform .12s ease, box-shadow .2s ease, filter .15s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 16px 24px;
+    border: none;
+    border-right: 4px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
   }
-  button:hover { transform: translateY(-2px); filter: brightness(1.08); }
-  #btn-all {
-    background: linear-gradient(90deg, var(--accent), #ff7a3d);
-    color: #fff;
-    box-shadow: 0 8px 26px rgba(255, 59, 92, 0.4);
-  }
-  #btn-today {
-    background: linear-gradient(90deg, var(--gold), var(--accent2));
-    color: #4a2c00;
-    box-shadow: 0 8px 26px rgba(255, 179, 71, 0.35);
-  }
-  #btn-reset {
-    background: transparent;
-    color: var(--muted);
-    border: 1px solid var(--card-border);
-    font-weight: 500;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-  .card {
-    background: var(--card);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: transform .15s ease, border-color .2s ease, box-shadow .2s ease;
-  }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 215, 106, 0.5);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  }
-  .card.done { background: var(--card-done); border-color: rgba(46, 204, 113, 0.5); }
-  .card h2 { font-size: 1.12rem; display: flex; align-items: center; gap: 8px; font-weight: 700; }
-  .card h2 .dot { font-size: .85rem; }
-  .card p { color: var(--muted); font-size: .88rem; flex: 1; line-height: 1.45; }
-  .card .row { display: flex; gap: 8px; }
-  .card a.open {
-    flex: 1;
-    text-align: center;
-    background: linear-gradient(90deg, var(--accent), #ff7a3d);
-    color: #fff;
-    text-decoration: none;
-    padding: 10px 0;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: .92rem;
-    box-shadow: 0 4px 16px rgba(255, 59, 92, 0.35);
-  }
-  .card label.check {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--muted);
-    font-size: .85rem;
-    cursor: pointer;
-    user-select: none;
-    white-space: nowrap;
-  }
-  .card.done label.check { color: #6fe3a5; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: .8rem;
-    margin-top: 34px;
-    position: relative;
-    z-index: 1;
-  }
+  .actions button:hover { background: var(--ink); color: var(--paper); }
+  #btn-all { background: var(--red); color: var(--paper); }
+  #btn-all:hover { background: var(--ink); }
+  #btn-today { background: var(--blue); color: var(--paper); }
+  #btn-today:hover { background: var(--ink); }
+
   #popup-note {
     display: none;
-    max-width: 700px;
-    margin: 0 auto 16px;
-    background: rgba(255, 179, 71, 0.15);
-    border: 1px solid rgba(255, 179, 71, 0.5);
-    color: var(--gold);
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-size: .9rem;
-    text-align: center;
-    position: relative;
-    z-index: 1;
+    border-bottom: 4px solid var(--ink);
+    background: var(--red);
+    color: var(--paper);
+    padding: 12px 20px;
+    font-weight: bold;
   }
+
+  .list { max-width: 1200px; margin: 0 auto; }
+  .row {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 20px;
+    border-bottom: 2px solid var(--ink);
+    text-decoration: none;
+    color: var(--ink);
+    position: relative;
+  }
+  .row:hover { background: var(--ink); color: var(--paper); }
+  .row:hover .num { color: var(--red); }
+  .row:hover .open-tag { background: var(--red); color: var(--paper); border-color: var(--red); }
+  .row.done { background: var(--paper); }
+  .row.done .name::after { content: " — FAIT ✅"; color: var(--red); font-weight: bold; }
+  .num {
+    font-family: Arial Black, sans-serif;
+    font-size: 2.6rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .name { font-family: Arial Black, sans-serif; font-size: clamp(1.2rem, 3vw, 1.9rem); text-transform: uppercase; letter-spacing: -1px; }
+  .desc { font-size: 0.85rem; margin-top: 6px; max-width: 640px; line-height: 1.5; }
+  .row:hover .desc { color: #cfc8ba; }
+  .right { display: flex; align-items: center; gap: 14px; }
+  .open-tag {
+    border: 3px solid var(--ink);
+    padding: 8px 14px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .check { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; cursor: pointer; user-select: none; }
+  .check input { width: 18px; height: 18px; accent-color: var(--red); cursor: pointer; }
+
+  footer {
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 4px solid var(--ink);
+    font-size: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer .big { font-family: Arial Black, sans-serif; text-transform: uppercase; font-size: 1rem; }
 </style>
 </head>
 <body>
 
-<canvas id="snow"></canvas>
+<div class="ticker"><span>🎄 CALENDRIERS DE L'AVENT 2026 — 1ER AU 24 DÉCEMBRE — JEUX GRATUITS EN LIGNE — OUVRE TOUT CHAQUE JOUR — 🎁&nbsp;&nbsp;&nbsp;🎄 CALENDRIERS DE L'AVENT 2026 — 1ER AU 24 DÉCEMBRE — JEUX GRATUITS EN LIGNE — OUVRE TOUT CHAQUE JOUR — 🎁&nbsp;&nbsp;&nbsp;</span></div>
 
 <header>
-  <h1>🎄 Calendriers de l'Avent 2026 🎁</h1>
+  <div class="kicker">Édition spéciale — décembre 2026</div>
+  <h1>L'Avent<br><em>2026</em></h1>
   <p id="date-line"></p>
   <div id="case-today"></div>
 </header>
 
-<div id="popup-note">
-  ⚠️ Si les onglets ne s'ouvrent pas tous : autorise les pop-ups pour ce site dans ton navigateur (icône dans la barre d'adresse), puis reclique sur « Tout ouvrir ».
-</div>
-
 <div class="actions">
-  <button id="btn-all">🚀 Tout ouvrir (tous les calendriers)</button>
-  <button id="btn-today">🎯 Ouvrir seulement ceux du jour</button>
-  <button id="btn-reset">↺ Réinitialiser les coches d'aujourd'hui</button>
+  <button id="btn-all">🚀 Tout ouvrir</button>
+  <button id="btn-today">🎯 Ceux du jour</button>
+  <button id="btn-reset">↺ Reset coches</button>
 </div>
 
-<div class="grid" id="grid"></div>
+<div id="popup-note">⚠️ Autorise les pop-ups pour ce site dans ton navigateur, puis reclique sur « Tout ouvrir ».</div>
 
-<footer>Ouvre cette page chaque matin du 1er au 24 décembre 2026. Tes coches sont enregistrées localement (localStorage) et remises à zéro chaque jour.</footer>
+<div class="list" id="list"></div>
+
+<footer>
+  <span>Ouvre cette page chaque matin du 1er au 24 décembre 2026.</span>
+  <span class="big">Coches enregistrées localement, reset chaque jour.</span>
+</footer>
 
 <script>
 const CALENDARS = [
-  { name: "SNCF Connect", emoji: "🚄", url: "https://www.jeu-sncf-connect.com/", desc: "Calendrier de l'Avent officiel SNCF Connect (mini-site jeu-sncf-connect.com, lots Disney chaque jour, déc. 2026). Les liens « case du jour » ont un token qui change : passe par la racine du site." },
+  { name: "SNCF Connect", emoji: "🚄", url: "https://www.jeu-sncf-connect.com/", desc: "Calendrier officiel SNCF Connect (mini-site jeu-sncf-connect.com, lots Disney chaque jour). Les liens « case du jour » ont un token qui change : passe par la racine du site." },
   { name: "20 Minutes", emoji: "📰", url: "https://www.20minutes.fr/arts-stars/loisirs/4264572-20261127-24-cases-24-surprises-calendrier-avent-20-minutes-retour-lots-exceptionnels-vraiment", desc: "Case chaque matin du 1er au 24 déc. 2026 — plus de 15 000 € de lots (formulaire, roue, machine à gagner)." },
   { name: "Idées Box", emoji: "🎁", url: "https://www.ideesbox.com/concours-calendrier-de-lavent", desc: "1er–24 déc. 2026, un lot par jour (tirage au sort), +1 500 € de cadeaux. Simple formulaire." },
   { name: "V33", emoji: "🎨", url: "https://noel.v33.fr/calendrier-de-lavent-2026-calendrier/", desc: "1er–24 déc. 2026, une case par jour. Adultes, France métropolitaine et Corse." },
   { name: "maPlatine.com", emoji: "🎧", url: "https://www.maplatine.com/fr/", desc: "1er–24 déc. 2026, un lot par jour, +8 000 € au total (hi-fi, déco, bons d'achat…)." },
-  { name: "Lancôme", emoji: "💄", url: "https://www.lancome.fr/ecalendrier.html", desc: "E-calendrier beauté 1er–24 déc. 2026 : codes promo + lots dont 2 billets Disneyland Paris. Page officielle lancome.fr/ecalendrier.html." },
-  { name: "Fleurance Nature", emoji: "🌿", url: "https://www.fleurancenature.fr/grand-jeu-concours.html", desc: "E-calendrier 1er–24 déc. 2026 : 24 lots beauté bio (maquillage, soins, parfums). Lien direct vers la page du jeu." },
-  { name: "Orange Le Lab", emoji: "🍊", url: "https://lelab.orange.fr/projects/738?utm_source=agence-reflexemedia", desc: "Projet Orange Le Lab — calendrier / expérience de l'Avent 2026." },
-  { name: "Les Numériques", emoji: "💻", url: "https://www.lesnumeriques.com/?utm_source=agence-reflexemedia", desc: "Les Numériques — opération de l'Avent 2026 (lien avec tracking agence-reflexemedia)." },
-  { name: "Agrégateur jeu-concours.biz", emoji: "📋", url: "https://www.jeu-concours.biz/calendrier-de-l-avent.php", desc: "Liste de tous les calendriers 2026 mise à jour en temps réel, avec les lots de chaque jour." },
-  { name: "Agrégateur BonsPlansMania", emoji: "📋", url: "https://bonsplansmania.fr/calendriers-de-l-avent-concours-2026", desc: "21+ concours vérifiés (dates, règlements, cadeaux), mis à jour le 1er déc. 2026." },
-  { name: "Agrégateur Le Demon du Jeu", emoji: "📋", url: "https://www.ledemondujeu.com/concours-calendrier-avent-1.html", desc: "Tous les jeux concours calendrier de l'Avent 2026, lot par lot, jour par jour." }
+  { name: "Lancôme", emoji: "💄", url: "https://www.lancome.fr/ecalendrier.html", desc: "E-calendrier beauté 1er–24 déc. 2026 : codes promo + lots dont 2 billets Disneyland Paris." },
+  { name: "Fleurance Nature", emoji: "🌿", url: "https://www.fleurancenature.fr/grand-jeu-concours.html", desc: "E-calendrier 1er–24 déc. 2026 : 24 lots beauté bio. Lien direct vers la page du jeu." },
+  { name: "Orange Le Lab", emoji: "🍊", url: "https://lelab.orange.fr/projects/738?utm_source=agence-reflexemedia", desc: "Projet Orange Le Lab — expérience de l'Avent 2026." },
+  { name: "Les Numériques", emoji: "💻", url: "https://www.lesnumeriques.com/?utm_source=agence-reflexemedia", desc: "Les Numériques — opération de l'Avent 2026." },
+  { name: "BUT", emoji: "🛋️", url: "https://www.but.fr/", desc: "Meubles, électroménager et bons de 5 € dès 50 € d'achat — gratuit, 1 participation/jour, 1er–24 déc. 2026." },
+  { name: "IKEA Family", emoji: "🚂", url: "https://www.ikea.fr/", desc: "Le « train aux cadeaux » IKEA Family : calendrier du 1er déc., gains soumis à conditions (compte Family)." },
+  { name: "La Redoute", emoji: "🛍️", url: "https://www.laredoute.fr/", desc: "Cartes cadeaux jusqu'à 500 €, lampes, déco — instants gagnants quotidiens, 1er–24 déc. 2026." },
+  { name: "Cdiscount", emoji: "🖥️", url: "https://www.cdiscount.com/", desc: "Case du jour du 1er au 24 déc. 2026 (1er déc. : masques LED SHARK CryoGlow)." },
+  { name: "Fnac", emoji: "🎟️", url: "https://www.fnac.com/", desc: "1 séance shopping 1 000 € + bons de réduction et cartes cadeaux — clôture le 15/12/2026." },
+  { name: "Orange", emoji: "📱", url: "https://www.orange.fr/", desc: "Calendrier de l'Avent Orange : montre connectée, enceinte, powerbanks, tote bag Le Lab… clôture le 16/12/2026." },
+  { name: "VoyagesPirates", emoji: "✈️", url: "https://highlights.voyagespirates.fr/calendrier-de-lavent-2026", desc: "24 cases, 4 jours chacune : bons d'achat, séjours, caméras Insta360 — 1er au 27 déc. 2026." },
+  { name: "Speedy", emoji: "🚗", url: "https://speedyjeu.fr/", desc: "Mini-jeux quotidiens + 51 lots au tirage final (PS5, iPhone, TV Samsung…) — 1er–24 déc. 2026." },
+  { name: "PSG", emoji: "⚽", url: "https://www.psg.fr/", desc: "24 cases avec mini-jeux : maillots, invitations match, Pixel 11 Pro… compte MyParis gratuit requis." },
+  { name: "Rochas", emoji: "🌸", url: "https://www.rochas.com/", desc: "24 parfums Rochas à gagner par instants gagnants, 1er–24 déc. 2026, sans achat." },
+  { name: "Illicado", emoji: "💳", url: "https://www.illicado.com/", desc: "Carte cadeau 1 000 € au tirage + dizaines de lots aux instants gagnants, 1er–24 déc. 2026." },
+  { name: "Fransat", emoji: "📺", url: "https://www.fransat.fr/", desc: "TV Samsung le 24/12, cartes cadeaux, Smartbox, décodeurs — 1er–24 déc. 2026, sans achat." },
+  { name: "Nescafé", emoji: "☕", url: "https://www.nescafe.fr/", desc: "114 lots dont 100 machines NEO — 1 participation/jour et par foyer, 1er–24 déc. 2026." },
+  { name: "Mr.Bricolage", emoji: "🔧", url: "https://www.mr-bricolage.fr/", desc: "Instant gagnant quotidien : Dyson, Smeg, outillage, places de cinéma — 1er–24 déc. 2026." },
+  { name: "Besson Chaussures", emoji: "👟", url: "https://www.besson-chaussures.com/", desc: "37 lots (air fryers Moulinex, entrées Futuroscope…) — 1er–24 déc. 2026, sans obligation d'achat." },
+  { name: "Brico Cash", emoji: "🧰", url: "https://www.brico-cash.fr/", desc: "24 cadeaux de bricolage/jardin en instants gagnants, gratuit sans achat, 1er–24 déc. 2026." },
+  { name: "Carte Noire", emoji: "🍫", url: "https://www.carte-noire.fr/", desc: "« Le Goût de l'Avent » : cartes cadeaux Amazon, Decathlon, Fnac Darty — 1er–24 déc. 2026." },
+  { name: "Copmed", emoji: "💅", url: "https://www.copmed.fr/", desc: "Instant gagnant quotidien + bon de réduction de consolation, 1er–24 déc. 2026." },
+  { name: "Des Hôtels & Des Îles", emoji: "🏝️", url: "https://www.deshotelsetdesiles.com/", desc: "24 nuits dans les îles (Guadeloupe, Martinique, Dominique…) — 1er–24 déc. 2026." },
+  { name: "OGC Nice", emoji: "🦁", url: "https://www.ogc-nice.com/", desc: "Quiz quotidien + instants gagnants : places de match, maillots, visite des coulisses — jusqu'au 24/12/2026." },
+  { name: "Ouest-France", emoji: "🗞️", url: "https://www.ouest-france.fr/", desc: "Instant gagnant quotidien + tirage final — réservé aux 12 départements de l'Ouest, compte Infoconnect." },
+  { name: "Sergent Major", emoji: "🧸", url: "https://www.sergent-major.com/", desc: "Peluches, cartes cadeaux et 4 billets Disneyland Paris — 1er–24 déc. 2026." },
+  { name: "Yves Rocher", emoji: "🌺", url: "https://www.yves-rocher.fr/", desc: "Instants gagnants sur site et appli — jusqu'au 13/12/2026." },
+  { name: "Vulcania", emoji: "🌋", url: "https://www.vulcania.fr/", desc: "Billets de parc, spectacles, nuit d'hôtel en Auvergne — 1er–25 déc. 2026." },
+  { name: "Hachette", emoji: "📚", url: "https://www.hachette.fr/", desc: "Un lot de livres à gagner chaque jour — 1er–25 déc. 2026." },
+  { name: "ELLE", emoji: "👗", url: "https://www.elle.fr/", desc: "Cadeaux beauté, mode et bien-être chaque jour jusqu'au 24/12/2026 (certaines cases abonnés)." },
+  { name: "Etam", emoji: "👚", url: "https://www.etam.com/", desc: "Nouvelle case chaque jour à 8 h — 1er–24 déc. 2026." },
+  { name: "Kiabi", emoji: "👕", url: "https://www.kiabi.com/", desc: "Cartes cadeaux, séjour et autres lots — 1 participation/jour, 1er–24 déc. 2026." },
+  { name: "Intersport", emoji: "🏃", url: "https://www.intersport.fr/", desc: "Dans l'appli Intersport : instants gagnants + séjour au ski au tirage final — jusqu'au 24/12/2026." },
+  { name: "ManoMano", emoji: "🪛", url: "https://www.manomano.fr/", desc: "« ManoClub » : bons de 5 € en instant gagnant — compte ManoMano requis." },
+  { name: "Ravensburger", emoji: "🧩", url: "https://www.ravensburger.fr/", desc: "Ouvrez la porte du jour pour tenter de gagner un lot, 1er–24 déc. 2026." },
+  { name: "Routard", emoji: "🧭", url: "https://www.routard.com/", desc: "Livres, puzzles et cadeaux Routard/Hachette par instants gagnants — jusqu'au 24/12/2026." },
+  { name: "Urban Comics", emoji: "🦸", url: "https://www.urban-comics.com/", desc: "Comics à gagner (Absolute Batman, Zatanna…) — 1er–25 déc. 2026, sans achat." },
+  { name: "Photobox", emoji: "📸", url: "https://www.photobox.fr/", desc: "12 concours Instagram : Switch 2, séjours, billets de parcs + bon Photobox 100 € — 1er–26 déc. 2026." },
+  { name: "Point S", emoji: "🚘", url: "https://www.point-s.fr/", desc: "Quiz quotidien, 5 cartes cadeaux de 150 € au tirage final — jusqu'au 24/12/2026." },
+  { name: "Whoppah", emoji: "🪑", url: "https://www.whoppah.com/", desc: "Ornements, crédits 200/400 € et table Fest — sans achat, adultes en France." },
+  { name: "Woodbrass", emoji: "🎸", url: "https://www.woodbrass.com/", desc: "Calendrier musical avec formulaire dans la case du jour — 1er–24 déc. 2026." },
+  { name: "GMF", emoji: "🛡️", url: "https://www.gmf.fr/", desc: "Quiz quotidien + un lot par jour — jusqu'au 25/12/2026, sans achat." },
+  { name: "Odalys Vacances", emoji: "🏕️", url: "https://www.odalys-vacances.com/", desc: "3 séjours, jouets Janod et cadeaux Smartphoto — 1er–24 déc. 2026." },
+  { name: "Søstrene Grene", emoji: "🕯️", url: "https://www.sostrenegrene.com/", desc: "Jeux quotidiens, tirages hebdomadaires, 2 chaises en chêne massif en grand prix — déc. 2026." },
+  { name: "Didier Jeunesse", emoji: "📖", url: "https://www.didier-jeunesse.com/", desc: "Mini-jeux quotidiens : albums, romans, livres sonores — 1er–24 déc. 2026." },
+  { name: "Kiehl's", emoji: "🧴", url: "https://kiehls-fr.beauty-campaigns.com/", desc: "4 calendriers de l'Avent beauté (Kiehl's, Lancôme, NYX, L'Oréal Paris) — jusqu'au 15/12/2026." },
+  { name: "B&B HOTELS", emoji: "🏨", url: "https://www.hotel-bb.com/", desc: "25 nuits en instant gagnant + séjour de 7 nuits à Bastia au tirage final — jusqu'au 25/12/2026." },
+  { name: "Partouche", emoji: "🎰", url: "https://www.partouche.com/", desc: "Montre Cartier, LV Keepall, iPhone 18 Pro, PS5 + GTA 6… clôture le 13/12/2026." },
+  { name: "Gouiran Beauté", emoji: "💇", url: "https://www.gouiran-beaute.com/", desc: "Tirages quotidiens (>1 500 €) + 2 billets Disneyland Paris — jusqu'au 24/12/2026." },
+  { name: "La Voix du Nord", emoji: "📰", url: "https://www.lavoixdunord.fr/", desc: "1 lot surprise par jour (1er déc. : croisière Marchés de Noël d'Alsace) — Hauts-de-France, certaines cases abonnés." },
+  { name: "jeu-concours.biz", emoji: "📋", url: "https://www.jeu-concours.biz/calendrier-de-l-avent.php", desc: "Agrégateur : 203 calendriers 2026 mis à jour en temps réel, lots de chaque jour." },
+  { name: "BonsPlansMania", emoji: "📋", url: "https://bonsplansmania.fr/calendriers-de-l-avent-concours-2026", desc: "Agrégateur : 76 concours vérifiés (dates, règlements, cadeaux), mis à jour le 1er déc. 2026." },
+  { name: "Le Demon du Jeu", emoji: "📋", url: "https://www.ledemondujeu.com/concours-calendrier-avent-1.html", desc: "Agrégateur : 196 jeux calendrier de l'Avent 2026, lot par lot, jour par jour." }
 ];
 
-const grid = document.getElementById("grid");
+const list = document.getElementById("list");
 const today = new Date();
 const day = today.getMonth() === 11 ? today.getDate() : 0;
 const dateKey = today.toISOString().slice(0, 10);
@@ -216,9 +247,9 @@ document.getElementById("date-line").textContent =
 
 const caseEl = document.getElementById("case-today");
 if (day >= 1 && day <= 24) {
-  caseEl.textContent = `🎅 Aujourd'hui : case n°${day} du calendrier de l'Avent 2026`;
+  caseEl.textContent = `🎅 Aujourd'hui : case n°${day}`;
 } else {
-  caseEl.textContent = "Le calendrier de l'Avent 2026 débutera le 1er décembre 2026 🎄";
+  caseEl.textContent = "Début le 1er décembre 2026 🎄";
 }
 
 function loadState() {
@@ -230,34 +261,38 @@ let state = loadState();
 if (state.date !== dateKey) { state = { date: dateKey, done: {} }; saveState(state); }
 
 function render() {
-  grid.innerHTML = "";
+  list.innerHTML = "";
   CALENDARS.forEach((c, i) => {
     const done = !!state.done[i];
-    const card = document.createElement("div");
-    card.className = "card" + (done ? " done" : "");
-    card.innerHTML = `
-      <h2><span>${c.emoji}</span> ${c.name} <span class="dot">${done ? "✅" : ""}</span></h2>
-      <p>${c.desc}</p>
-      <div class="row">
-        <a class="open" href="${c.url}" target="_blank" rel="noopener">Ouvrir ↗</a>
-        <label class="check"><input type="checkbox" ${done ? "checked" : ""}> fait aujourd'hui</label>
+    const row = document.createElement("div");
+    row.className = "row" + (done ? " done" : "");
+    row.innerHTML = `
+      <div class="num">${String(i + 1).padStart(2, "0")}</div>
+      <div>
+        <div class="name">${c.emoji} ${c.name}</div>
+        <div class="desc">${c.desc}</div>
+      </div>
+      <div class="right">
+        <a class="open-tag" href="${c.url}" target="_blank" rel="noopener">OUVRIR ↗</a>
+        <label class="check"><input type="checkbox" ${done ? "checked" : ""}> fait</label>
       </div>`;
-    card.querySelector("input").addEventListener("change", (e) => {
+    row.querySelector("input").addEventListener("change", (e) => {
       state.done[i] = e.target.checked;
       saveState(state);
       render();
     });
-    grid.appendChild(card);
+    row.querySelector("a.open-tag").addEventListener("click", (e) => e.stopPropagation());
+    list.appendChild(row);
   });
 }
 
-function openAll(list) {
+function openAll(items) {
   let opened = 0;
-  list.forEach(c => {
+  items.forEach(c => {
     const w = window.open(c.url, "_blank", "noopener");
     if (w) opened++;
   });
-  if (opened < list.length) document.getElementById("popup-note").style.display = "block";
+  if (opened < items.length) document.getElementById("popup-note").style.display = "block";
 }
 
 document.getElementById("btn-all").addEventListener("click", () => openAll(CALENDARS));
@@ -269,40 +304,6 @@ document.getElementById("btn-reset").addEventListener("click", () => {
 });
 
 render();
-
-// Neige animée
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
-let flakes = [];
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resize);
-resize();
-for (let i = 0; i < 80; i++) {
-  flakes.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 2.5 + 1,
-    s: Math.random() * 1.2 + 0.4,
-    o: Math.random() * 0.5 + 0.3
-  });
-}
-(function loop() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#ffffff";
-  flakes.forEach(f => {
-    ctx.globalAlpha = f.o;
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fill();
-    f.y += f.s;
-    f.x += Math.sin(f.y / 40) * 0.4;
-    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
-  });
-  requestAnimationFrame(loop);
-})();
 </script>
 </body>
 </html>
