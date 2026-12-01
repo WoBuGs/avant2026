@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendriers de l'Avent 2026 — Ouvrir tout chaque jour</title>
+<style>
+  :root {
+    --bg: #0f1b2d;
+    --card: #182a42;
+    --card-done: #1d3a2f;
+    --accent: #e63946;
+    --gold: #f4c95d;
+    --text: #eef3f8;
+    --muted: #9db2c8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(160deg, var(--bg), #1a0f2d 60%, #0f1b2d);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  header { text-align: center; margin-bottom: 20px; }
+  header h1 { font-size: 1.8rem; }
+  header h1 .star { color: var(--gold); }
+  #date-line { color: var(--muted); margin-top: 6px; }
+  #case-today {
+    display: inline-block;
+    margin-top: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    padding: 8px 22px;
+    border-radius: 999px;
+    font-size: 1.05rem;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 18px 0 26px;
+  }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform .1s ease, filter .15s ease;
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+  #btn-all { background: var(--accent); color: #fff; }
+  #btn-today { background: var(--gold); color: #3a2b00; }
+  #btn-reset { background: transparent; color: var(--muted); border: 1px solid var(--muted); font-weight: 500; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid transparent;
+  }
+  .card.done { background: var(--card-done); border-color: #2f6b4f; }
+  .card h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { font-size: .8rem; }
+  .card p { color: var(--muted); font-size: .88rem; flex: 1; }
+  .card .row { display: flex; gap: 8px; }
+  .card a.open {
+    flex: 1;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 0;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: .92rem;
+  }
+  .card label.check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: .85rem;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+  }
+  .card.done label.check { color: #7fd6a4; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: .8rem;
+    margin-top: 30px;
+  }
+  #popup-note {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto 16px;
+    background: #3a2b00;
+    color: var(--gold);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: .9rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="star">🎄</span> Calendriers de l'Avent 2026 <span class="star">🎁</span></h1>
+  <p id="date-line"></p>
+  <div id="case-today"></div>
+</header>
+
+<div id="popup-note">
+  ⚠️ Si les onglets ne s'ouvrent pas tous : autorise les pop-ups pour ce site dans ton navigateur (icône dans la barre d'adresse), puis reclique sur « Tout ouvrir ».
+</div>
+
+<div class="actions">
+  <button id="btn-all">🚀 Tout ouvrir (tous les calendriers)</button>
+  <button id="btn-today">🎯 Ouvrir seulement ceux du jour</button>
+  <button id="btn-reset">↺ Réinitialiser les coches d'aujourd'hui</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>Ouvre cette page chaque matin du 1er au 24 décembre 2026. Tes coches sont enregistrées localement (localStorage) et remise à zéro chaque jour.</footer>
+
+<script>
+const CALENDARS = [
+  { name: "SNCF Connect", emoji: "🚄", url: "https://www.jeu-sncf-connect.com/calendrier-gagnant/0/YoaW6/", desc: "Calendrier de l'Avent officiel SNCF Connect — lots Disney chaque jour (décembre 2026)." },
+  { name: "20 Minutes", emoji: "📰", url: "https://www.20minutes.fr/arts-stars/loisirs/4264572-20261127-24-cases-24-surprises-calendrier-avent-20-minutes-retour-lots-exceptionnels-vraiment", desc: "Case chaque matin du 1er au 24 déc. 2026 — plus de 15 000 € de lots (formulaire, roue, machine à gagner)." },
+  { name: "Lidl", emoji: "🛒", url: "https://www.lidl.fr/", desc: "Dans l'appli Lidl Plus uniquement : du 1er déc. 8h au 24 déc. 20h 2026. Compte Lidl Plus requis." },
+  { name: "Auchan", emoji: "🛍️", url: "https://www.auchan.fr/", desc: "« Jeu de l'Avent » : ouvre le 1er déc. à 8h30 et se termine le 24 déc. 2026. Compte client requis." },
+  { name: "Idées Box", emoji: "🎁", url: "https://www.ideesbox.com/concours-calendrier-de-lavent", desc: "1er–24 déc. 2026, un lot par jour (tirage au sort), +1 500 € de cadeaux. Simple formulaire." },
+  { name: "V33", emoji: "🎨", url: "https://noel.v33.fr/calendrier-de-lavent-2026-calendrier/", desc: "1er–24 déc. 2026, une case par jour. Adultes, France métropolitaine et Corse." },
+  { name: "maPlatine.com", emoji: "🎧", url: "https://www.maplatine.com/fr/", desc: "1er–24 déc. 2026, un lot par jour, +8 000 € au total (hi-fi, déco, bons d'achat…)." },
+  { name: "Parcs & Loisirs", emoji: "🎢", url: "https://www.parcsetloisirs.fr/actualite/calendrier-avent-parcs-loisirs-2026", desc: "1er–24 déc. 2026 sur Instagram/Facebook/Threads : like la publi du parc du jour pour gagner des entrées 2027." },
+  { name: "Lancôme", emoji: "💄", url: "https://ecampaign.lancome.fr/", desc: "E-calendrier beauté 1er–24 déc. 2026 : codes promo + lots dont 2 billets Disneyland Paris." },
+  { name: "Fleurance Nature", emoji: "🌿", url: "https://www.fleurancenature.fr/", desc: "E-calendrier 1er–24 déc. 2026 : 24 lots beauté bio (maquillage, soins, parfums)." },
+  { name: "Noël 2026 (chrétien)", emoji: "🕯️", url: "https://www.noel2026.com/", desc: "1er–24 déc. 2026 : mini-jeu d'1 min par jour, tirages jusqu'au 21 déc. (voyage en Terre Sainte)." },
+  { name: "Agrégateur jeu-concours.biz", emoji: "📋", url: "https://www.jeu-concours.biz/calendrier-de-l-avent.php", desc: "Liste de tous les calendriers 2026 mise à jour en temps réel, avec les lots de chaque jour." },
+  { name: "Agrégateur BonsPlansMania", emoji: "📋", url: "https://bonsplansmania.fr/calendriers-de-l-avent-concours-2026", desc: "21+ concours vérifiés (dates, règlements, cadeaux), mis à jour le 1er déc. 2026." },
+  { name: "Agrégateur Le Demon du Jeu", emoji: "📋", url: "https://www.ledemondujeu.com/concours-calendrier-avent-1.html", desc: "Tous les jeux concours calendrier de l'Avent 2026, lot par lot, jour par jour." }
+];
+
+const grid = document.getElementById("grid");
+const today = new Date();
+const day = today.getMonth() === 11 ? today.getDate() : 0;
+const dateKey = today.toISOString().slice(0, 10);
+
+document.getElementById("date-line").textContent =
+  today.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+const caseEl = document.getElementById("case-today");
+if (day >= 1 && day <= 24) {
+  caseEl.textContent = `🎅 Aujourd'hui : case n°${day} du calendrier de l'Avent 2026`;
+} else {
+  caseEl.textContent = "Le calendrier de l'Avent 2026 débutera le 1er décembre 2026 🎄";
+}
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem("avent2026") || "{}"); } catch { return {}; }
+}
+function saveState(s) { localStorage.setItem("avent2026", JSON.stringify(s)); }
+
+let state = loadState();
+if (state.date !== dateKey) { state = { date: dateKey, done: {} }; saveState(state); }
+
+function render() {
+  grid.innerHTML = "";
+  CALENDARS.forEach((c, i) => {
+    const done = !!state.done[i];
+    const card = document.createElement("div");
+    card.className = "card" + (done ? " done" : "");
+    card.innerHTML = `
+      <h2><span>${c.emoji}</span> ${c.name} <span class="dot">${done ? "✅" : ""}</span></h2>
+      <p>${c.desc}</p>
+      <div class="row">
+        <a class="open" href="${c.url}" target="_blank" rel="noopener">Ouvrir ↗</a>
+        <label class="check"><input type="checkbox" ${done ? "checked" : ""}> fait aujourd'hui</label>
+      </div>`;
+    card.querySelector("input").addEventListener("change", (e) => {
+      state.done[i] = e.target.checked;
+      saveState(state);
+      render();
+    });
+    grid.appendChild(card);
+  });
+}
+
+function openAll(list) {
+  let opened = 0;
+  list.forEach(c => {
+    const w = window.open(c.url, "_blank", "noopener");
+    if (w) opened++;
+  });
+  if (opened < list.length) document.getElementById("popup-note").style.display = "block";
+}
+
+document.getElementById("btn-all").addEventListener("click", () => openAll(CALENDARS));
+document.getElementById("btn-today").addEventListener("click", () => openAll(CALENDARS.filter(c => !c.url.includes("ledemondujeu") && !c.url.includes("jeu-concours.biz") && !c.url.includes("bonsplansmania"))));
+document.getElementById("btn-reset").addEventListener("click", () => {
+  state = { date: dateKey, done: {} };
+  saveState(state);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
